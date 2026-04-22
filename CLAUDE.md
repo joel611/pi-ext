@@ -38,7 +38,8 @@ Default to using Bun instead of Node.js.
 
 ## Development and testing
 ```bash
-pi -e src/extensions/pi-start/index.ts
+pi -e extensions/pi-start/index.ts
 
-pi -ne -e src/extensions/pi-start/index.ts  # disable system extension and only load single extensions
+# disable system extension and only load single extensions
+pi -ne -e extensions/pi-start/index.ts
 ```
