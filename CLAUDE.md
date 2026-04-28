@@ -1,106 +1,44 @@
 
+## Project
+
+This project develops an **extension for the pi coding agent**. Before writing any extension code, read the relevant docs in `@mariozechner/pi-coding-agent` to understand the pi extension API, conventions, and available hooks. Key files to read first:
+
+All docs are under `node_modules/@mariozechner/pi-coding-agent/docs/`:
+- `extensions.md` — **START HERE** for extension API: tools, hooks, commands, lifecycle events
+- `tui.md` — TUI components for rendering custom UI in extensions
+- `sdk.md` — programmatic/embedded access to pi agent capabilities
+- `rpc.md` — headless JSON protocol over stdin/stdout for embedding pi
+- `compaction.md` — auto-compaction and branch summarization internals
+- `custom-provider.md` — register custom model providers (proxies, OAuth, custom APIs)
+- `development.md` — pi-mono repo setup for contributing to pi itself
+- `json.md` — JSON event stream mode (`pi --mode json`) for external tool integration
+- `keybindings.md` — customize keyboard shortcuts via `~/.pi/agent/keybindings.json`
+- `models.md` — add custom models (Ollama, vLLM, LM Studio) via `~/.pi/agent/models.json`
+- `packages.md` — bundle/share extensions, skills, themes via npm or git
+- `prompt-templates.md` — create `/name` slash-invocable prompt templates
+- `providers.md` — configure API key and OAuth providers
+- `session.md` — JSONL session file format and tree structure internals
+- `settings.md` — global (`~/.pi/agent/settings.json`) and project (`.pi/settings.json`) config
+- `shell-aliases.md` — enable shell aliases in pi's non-interactive bash
+- `skills.md` — create on-demand agent capability packages (Agent Skills standard)
+- `terminal-setup.md` — Kitty keyboard protocol config per terminal
+- `termux.md` — Android/Termux setup
+- `themes.md` — JSON color themes for the TUI
+- `tree.md` — `/tree` command for session history navigation
+- `windows.md` — Windows bash shell setup
+
+## Scripts
+
+- `bun run fetch-docs` — Download the latest pi-coding-agent docs.
+
+## General
+
 Default to using Bun instead of Node.js.
 
-- Use `bun <file>` instead of `node <file>` or `ts-node <file>`
-- Use `bun test` instead of `jest` or `vitest`
-- Use `bun build <file.html|file.ts|file.css>` instead of `webpack` or `esbuild`
-- Use `bun install` instead of `npm install` or `yarn install` or `pnpm install`
-- Use `bun run <script>` instead of `npm run <script>` or `yarn run <script>` or `pnpm run <script>`
-- Bun automatically loads .env, so don't use dotenv.
 
-## APIs
+## Development and testing
+```bash
+pi -e src/extensions/pi-start/index.ts
 
-- `Bun.serve()` supports WebSockets, HTTPS, and routes. Don't use `express`.
-- `bun:sqlite` for SQLite. Don't use `better-sqlite3`.
-- `Bun.redis` for Redis. Don't use `ioredis`.
-- `Bun.sql` for Postgres. Don't use `pg` or `postgres.js`.
-- `WebSocket` is built-in. Don't use `ws`.
-- Prefer `Bun.file` over `node:fs`'s readFile/writeFile
-- Bun.$`ls` instead of execa.
-
-## Testing
-
-Use `bun test` to run tests.
-
-```ts#index.test.ts
-import { test, expect } from "bun:test";
-
-test("hello world", () => {
-  expect(1).toBe(1);
-});
+pi -ne -e src/extensions/pi-start/index.ts  # disable system extension and only load single extensions
 ```
-
-## Frontend
-
-Use HTML imports with `Bun.serve()`. Don't use `vite`. HTML imports fully support React, CSS, Tailwind.
-
-Server:
-
-```ts#index.ts
-import index from "./index.html"
-
-Bun.serve({
-  routes: {
-    "/": index,
-    "/api/users/:id": {
-      GET: (req) => {
-        return new Response(JSON.stringify({ id: req.params.id }));
-      },
-    },
-  },
-  // optional websocket support
-  websocket: {
-    open: (ws) => {
-      ws.send("Hello, world!");
-    },
-    message: (ws, message) => {
-      ws.send(message);
-    },
-    close: (ws) => {
-      // handle close
-    }
-  },
-  development: {
-    hmr: true,
-    console: true,
-  }
-})
-```
-
-HTML files can import .tsx, .jsx or .js files directly and Bun's bundler will transpile & bundle automatically. `<link>` tags can point to stylesheets and Bun's CSS bundler will bundle.
-
-```html#index.html
-<html>
-  <body>
-    <h1>Hello, world!</h1>
-    <script type="module" src="./frontend.tsx"></script>
-  </body>
-</html>
-```
-
-With the following `frontend.tsx`:
-
-```tsx#frontend.tsx
-import React from "react";
-
-// import .css files directly and it works
-import './index.css';
-
-import { createRoot } from "react-dom/client";
-
-const root = createRoot(document.body);
-
-export default function Frontend() {
-  return <h1>Hello, world!</h1>;
-}
-
-root.render(<Frontend />);
-```
-
-Then, run index.ts
-
-```sh
-bun --hot ./index.ts
-```
-
-For more information, read the Bun API docs in `node_modules/bun-types/docs/**.md`.
