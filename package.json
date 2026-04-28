@@ -1,8 +1,18 @@
 {
   "name": "pi-ext",
-  "module": "index.ts",
+  "version": "1.0.0",
+  "description": "Multi-extension pack for the pi coding agent",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joel611/pi-ext.git"
+  },
   "type": "module",
   "private": true,
+  "pi": {
+    "extensions": ["./extensions/*"]
+  },
   "devDependencies": {
     "@mariozechner/pi-coding-agent": "latest",
     "@mariozechner/pi-tui": "latest",

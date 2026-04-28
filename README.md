@@ -1,15 +1,37 @@
 # pi-ext
 
-To install dependencies:
+A collection of extensions for the [pi coding agent](https://github.com/mariozechner/pi).
+
+## Extensions
+
+| Extension | Description |
+|-----------|-------------|
+| [`pi-clawd`](extensions/pi-clawd) | [Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk) integration — desktop pet reacts to pi work in real time |
+
+## Install
+
+Install the whole pack via `pi install`:
+
+```bash
+pi install git:github.com/joel611/pi-ext
+```
+
+Or try a single extension without installing:
+
+```bash
+pi -e extensions/pi-clawd/index.ts
+```
+
+## Development
 
 ```bash
 bun install
 ```
 
-To run:
+To test an extension:
 
 ```bash
-bun run index.ts
+pi -ne -e extensions/pi-clawd/index.ts
 ```
 
-This project was created using `bun init` in bun v1.3.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+See the [pi extensions docs](https://shittycodingagent.ai/docs/extensions) for the full API.
